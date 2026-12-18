@@ -1,0 +1,32 @@
+﻿# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+client/dist/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# SQLite database files (never ship local test data)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+server/data/
+
+# Vercel
+.vercel/
+
+# Logs and OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# Test/coverage artifacts
+coverage/
