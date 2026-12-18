@@ -50,11 +50,13 @@ npm run db:reset       # reset database (requires --force in the server script)
 
 ## Deploy to Vercel (demo mode)
 
-This repository is configured as a **single Vercel project**:
+This repository uses Vercel **Services**: one project with two independently built services.
 
-- `client/` is built to `client/dist` and served as a static SPA.
-- `/api/*` requests are rewritten to `api/index.js`, which mounts the Express app as a Vercel Function.
-- Node 24 is pinned via `engines.node` in `package.json` so `node:sqlite` is available.
+- `client` (`client/`, Vite) serves the SPA.
+- `server` (`server/`, Express) serves all `/api/*` routes as a Vercel Function.
+- Top-level rewrites send `/api/*` to `server` and everything else to `client`.
+- The browser calls relative `/api/*` URLs on the same domain, so no service-to-service binding is needed.
+- Node 24 is pinned via `engines.node` in `package.json` files so `node:sqlite` is available.
 
 ### ⚠️ Important: data is ephemeral
 
@@ -66,10 +68,7 @@ This is intentional for **demo-only** hosting — suitable for sharing a click-t
 
 1. Create a GitHub repository (empty, no README) from https://github.com/new.
 2. Push this project (see commands below).
-3. In Vercel, choose **Add New → Project**, import the repository, and keep the detected settings:
-   - Build command: `cd "$(git rev-parse --show-toplevel)" && npm install --prefix client && npm run build --prefix client`
-   - Output directory: `client/dist`
-   - Root Directory: leave as the repository root (`.`)
+3. In Vercel, choose **Add New → Project**, import the repository, and set Root Directory to the repository root (`.`). Vercel should detect the `services` block in `vercel.json` automatically — no build commands or output directories need to be configured manually.
 4. Add no environment variables for the demo. Optionally set `CORS_ORIGIN` if you serve the frontend from a different domain.
 5. Deploy, then open the provided URL. Check `<your-url>/api/health` — it should return JSON with `"ok": true`.
 
