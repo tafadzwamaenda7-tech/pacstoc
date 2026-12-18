@@ -8,7 +8,7 @@
     "server": {
       "root": "server",
       "framework": "express",
-      "runtime": "nodejs22.x",
+      "runtime": "node",
       "entrypoint": "src/index.js"
     }
   },
