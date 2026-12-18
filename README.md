@@ -67,8 +67,9 @@ This is intentional for **demo-only** hosting — suitable for sharing a click-t
 1. Create a GitHub repository (empty, no README) from https://github.com/new.
 2. Push this project (see commands below).
 3. In Vercel, choose **Add New → Project**, import the repository, and keep the detected settings:
-   - Build command: `npm run install:all && npm run build`
+   - Build command: `cd "$(git rev-parse --show-toplevel)" && npm install --prefix client && npm run build --prefix client`
    - Output directory: `client/dist`
+   - Root Directory: leave as the repository root (`.`)
 4. Add no environment variables for the demo. Optionally set `CORS_ORIGIN` if you serve the frontend from a different domain.
 5. Deploy, then open the provided URL. Check `<your-url>/api/health` — it should return JSON with `"ok": true`.
 
